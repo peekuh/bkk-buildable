@@ -76,6 +76,21 @@ await send('Page.navigate', { url }, sessionId);
 
 await sleep(Number(process.env.WAIT || 9000));
 
+// DRAG="x1,y1,x2,y2" performs a real right-button drag (MapLibre rotates on it)
+if (process.env.DRAG) {
+  const [x1, y1, x2, y2] = process.env.DRAG.split(',').map(Number);
+  const mouse = (type, x, y, buttons) => send('Input.dispatchMouseEvent', {
+    type, x, y, button: 'right', buttons, clickCount: 1,
+  }, sessionId);
+  await mouse('mousePressed', x1, y1, 2);
+  for (let i = 1; i <= 12; i++) {
+    await mouse('mouseMoved', x1 + ((x2 - x1) * i) / 12, y1 + ((y2 - y1) * i) / 12, 2);
+    await sleep(30);
+  }
+  await mouse('mouseReleased', x2, y2, 0);
+  await sleep(700);
+}
+
 const evalJs = async (expression) => {
   const r = await send('Runtime.evaluate', { expression, returnByValue: true, awaitPromise: true }, sessionId);
   if (r.exceptionDetails) return 'ERR ' + (r.exceptionDetails.exception?.description || r.exceptionDetails.text);
@@ -87,7 +102,10 @@ if (js) {
   console.log('EVAL:', typeof res === 'string' ? res : JSON.stringify(res));
 }
 
-const shot = await send('Page.captureScreenshot', { format: 'png' }, sessionId);
+const clip = process.env.CLIP
+  ? { clip: (([x, y, width, height]) => ({ x, y, width, height, scale: Number(process.env.SCALE || 3) }))(process.env.CLIP.split(',').map(Number)) }
+  : {};
+const shot = await send('Page.captureScreenshot', { format: 'png', ...clip }, sessionId);
 await Bun.write(out, Buffer.from(shot.data, 'base64'));
 console.log('shot', out);
 if (logs.length) console.log('LOGS:\n' + logs.join('\n'));

@@ -88,6 +88,22 @@ map.on('load', applyPadding);
 window.addEventListener('resize', applyPadding);
 map.keyboard.disableRotation();
 map.touchZoomRotate.disableRotation();
+// Rotation is a first-class part of reading a massing: right-drag rotates,
+// the compass resets north, and the toolbar toggles between 3D and plan.
+map.dragRotate.enable();
+map.touchPitch.enable();
+
+const nav = new maplibregl.NavigationControl({
+  showCompass: true,
+  showZoom: true,
+  visualizePitch: true,
+});
+map.addControl(nav, 'top-left');
+
+map.on('load', () => {
+  const compass = document.querySelector('.maplibregl-ctrl-compass');
+  if (compass) compass.title = 'Click to face north · right-drag the map to rotate';
+});
 
 map.on('load', () => {
   const style = map.getStyle();
@@ -762,6 +778,22 @@ el('btn-pick').addEventListener('click', () => {
   setMode(state.mode === 'pick' ? 'idle' : 'pick');
   toast(state.mode === 'pick' ? 'Click any building to adopt its footprint as the plot.' : '');
 });
+let planView = false;
+let savedBearing = 34;
+el('btn-view').addEventListener('click', () => {
+  planView = !planView;
+  const b = el('btn-view');
+  b.textContent = planView ? '3D' : 'Plan';
+  b.setAttribute('aria-pressed', String(planView));
+  b.title = planView ? 'Back to the 3D view' : 'Look straight down at the plot';
+  if (planView) {
+    savedBearing = map.getBearing();
+    map.easeTo({ pitch: 0, bearing: 0, duration: 650 });
+  } else {
+    map.easeTo({ pitch: 52, bearing: savedBearing, duration: 650 });
+  }
+});
+
 el('btn-reset').addEventListener('click', () => {
   state.plotLngLat = DEFAULT_PLOT.map((p) => p.slice());
   state.plotVersion++;
@@ -769,6 +801,9 @@ el('btn-reset').addEventListener('click', () => {
   clearMarkers();
   refreshAll();
   detectRoads();
+  planView = false;
+  el('btn-view').textContent = 'Plan';
+  el('btn-view').setAttribute('aria-pressed', 'false');
   map.easeTo({ center: [100.55405, 13.72235], zoom: 16.75, pitch: 52, bearing: 34, duration: 700 });
 });
 

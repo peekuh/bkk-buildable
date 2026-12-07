@@ -18,6 +18,11 @@ python3 -m http.server 8123
 Any static host works (GitHub Pages, Netlify, Cloudflare Pages, S3). There is
 nothing to compile and nothing to configure.
 
+**View:** scroll to zoom, drag to pan, **right-drag to rotate and tilt**, click
+the compass to face north, and *Plan* / *3D* in the toolbar to drop straight
+down over the plot. Plan view is the quickest way to check the envelope against
+the plot boundary.
+
 ## What it does
 
 1. **Plot** — draw a polygon on the map, drag its corners, or click any building

@@ -45,6 +45,29 @@ html, body {
   background: rgba(255, 255, 255, 0.72) !important;
 }
 .maplibregl-ctrl-bottom-right { bottom: 12px; right: 442px; }
+
+/* nav control sits under the brand, dressed like the rest of the UI */
+.maplibregl-ctrl-top-left {
+  top: 84px;
+  left: 18px;
+  margin: 0;
+}
+.maplibregl-ctrl-group {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  box-shadow: 0 10px 26px rgba(8, 12, 18, 0.18);
+  overflow: hidden;
+  backdrop-filter: blur(18px);
+}
+.maplibregl-ctrl-group button + button { border-top: 1px solid var(--line); }
+.maplibregl-ctrl-group button {
+  width: 30px;
+  height: 30px;
+}
+.maplibregl-ctrl-group button .maplibregl-ctrl-icon { filter: invert(1) opacity(0.82); }
+.maplibregl-ctrl-group button:hover { background: rgba(255, 255, 255, 0.07); }
+.maplibregl-ctrl-compass .maplibregl-ctrl-icon { filter: invert(1) opacity(0.9); }
 @media (max-width: 980px) { .maplibregl-ctrl-bottom-right { left: 12px; right: auto; bottom: auto; top: 78px; } }
 
 /* ---------- brand ---------- */
