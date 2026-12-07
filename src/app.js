@@ -900,7 +900,7 @@ el('type-select').innerHTML = Object.entries(BUILDING_TYPES)
   .map(([k, v]) => `<option value="${k}">${v.label} — ${v.sub}</option>`).join('');
 el('type-select').value = state.type;
 
-if (DEBUG) { window.map = map; window.state = state; window.refreshAll = refreshAll; }
+if (DEBUG) { window.map = map; window.state = state; window.refreshAll = refreshAll; window.markers = () => markers; }
 
 refreshAll();
 setTimeout(() => { detectRoads(); }, 1200);

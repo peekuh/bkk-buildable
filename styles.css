@@ -45,7 +45,7 @@ html, body {
   background: rgba(255, 255, 255, 0.72) !important;
 }
 .maplibregl-ctrl-bottom-right { bottom: 12px; right: 442px; }
-@media (max-width: 980px) { .maplibregl-ctrl-bottom-right { right: 12px; bottom: auto; top: 66px; } }
+@media (max-width: 980px) { .maplibregl-ctrl-bottom-right { left: 12px; right: auto; bottom: auto; top: 78px; } }
 
 /* ---------- brand ---------- */
 
