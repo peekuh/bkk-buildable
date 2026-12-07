@@ -79,6 +79,13 @@ map = new maplibregl.Map({
   antialias: true,
   attributionControl: { compact: true },
 });
+// keep the plot centred in the visible area, not under the panel
+function applyPadding() {
+  const wide = window.innerWidth > 980;
+  map.setPadding({ right: wide ? 436 : 0, bottom: wide ? 0 : Math.round(window.innerHeight * 0.5) });
+}
+map.on('load', applyPadding);
+window.addEventListener('resize', applyPadding);
 map.keyboard.disableRotation();
 map.touchZoomRotate.disableRotation();
 
