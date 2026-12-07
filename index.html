@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Buildable — Bangkok Comprehensive Plan 2556</title>
+<link rel="stylesheet" href="vendor/maplibre-gl.css" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<div id="map"></div>
+
+<header id="brand">
+  <div class="brand-mark">BKK</div>
+  <div>
+    <h1>Buildable</h1>
+    <p>Bangkok Comprehensive Plan 2556 · zoning to massing</p>
+  </div>
+</header>
+
+<div id="toolbar">
+  <button id="btn-draw" class="btn primary" type="button">Draw plot</button>
+  <button id="btn-pick" class="btn" type="button">Pick a footprint</button>
+  <button id="btn-reset" class="btn ghost" type="button">Reset site</button>
+</div>
+
+<div id="legend" aria-hidden="true">
+  <span class="key"><i class="sw plot"></i>plot</span>
+  <span class="key"><i class="sw env"></i>allowed plate</span>
+  <span class="key"><i class="sw d0"></i><span id="legend-a">tower</span></span>
+  <span class="key"><i class="sw d1"></i><span id="legend-b">block</span></span>
+  <span class="key"><i class="sw d2"></i><span id="legend-c">twins</span></span>
+</div>
+
+<aside id="panel">
+  <section class="card verdict-card">
+    <div class="verdict-top">
+      <span class="zone-chip" id="zone-chip">พ.3</span>
+      <span class="pill" id="verdict-pill">—</span>
+    </div>
+    <div class="verdict-number"><span id="verdict-gfa">—</span><em>m² of floor area</em></div>
+    <div class="verdict-sub" id="verdict-sub">Draw a plot to begin</div>
+  </section>
+
+  <section class="card">
+    <div class="card-head">
+      <h2>Site</h2>
+    </div>
+
+    <dl class="kv">
+      <dt>Plot area</dt>
+      <dd><span id="out-area">—</span> <span class="unit">m²</span></dd>
+      <dt>Corners</dt>
+      <dd><span id="out-verts">—</span></dd>
+    </dl>
+
+    <label class="field">
+      <span>Zone</span>
+      <select id="zone-select"></select>
+    </label>
+    <p class="hint" id="zone-hint">—</p>
+
+    <label class="field">
+      <span>Building type</span>
+      <select id="type-select"></select>
+    </label>
+
+    <label class="field">
+      <span>Frontage road</span>
+      <select id="road-select"></select>
+    </label>
+
+    <label class="field">
+      <span>Right-of-way <em id="row-src">assumed</em></span>
+      <div class="num">
+        <input id="road-width" type="number" min="2" max="80" step="1" />
+        <span class="unit">m</span>
+      </div>
+    </label>
+
+    <label class="check" id="bonus-row">
+      <input id="bonus" type="checkbox" />
+      <span>Use the FAR bonus <em id="bonus-note"></em></span>
+    </label>
+
+    <dl class="kv compact">
+      <dt>Nearest station</dt>
+      <dd id="out-station">—</dd>
+    </dl>
+  </section>
+
+  <section class="card">
+    <h2>The rules that apply</h2>
+    <div class="perm" id="perm">
+      <div class="perm-head">
+        <span class="pill" id="perm-cell">—</span>
+        <span id="perm-band">—</span>
+      </div>
+      <ul id="perm-list" class="conds"></ul>
+    </div>
+
+    <dl class="kv">
+      <dt>FAR</dt>
+      <dd><span id="out-far">—</span> <small id="out-far-note"></small></dd>
+      <dt>OSR</dt>
+      <dd><span id="out-osr">—</span></dd>
+      <dt>Setbacks</dt>
+      <dd><span id="out-setback">—</span></dd>
+      <dt>Height line</dt>
+      <dd><span id="out-height">—</span></dd>
+      <dt>Open space</dt>
+      <dd><span id="out-open">—</span></dd>
+    </dl>
+    <ul class="why" id="why"></ul>
+  </section>
+
+  <section class="card">
+    <h2>The space you may build</h2>
+    <dl class="kv">
+      <dt>Envelope at grade</dt>
+      <dd><span id="out-env">—</span></dd>
+      <dt>Footprint budget</dt>
+      <dd><span id="out-budget">—</span></dd>
+      <dt>Top of envelope</dt>
+      <dd><span id="out-envheight">—</span></dd>
+    </dl>
+    <p class="hint" id="env-note"></p>
+  </section>
+
+  <section class="card wide">
+    <div class="card-head">
+      <h2>Concept designs that fit</h2>
+      <span class="count" id="design-count">—</span>
+    </div>
+    <div id="designs"></div>
+  </section>
+
+  <footer class="sources">
+    <p><strong>Sources.</strong> Bangkok Comprehensive Plan B.E. 2556, ministerial regulation
+      <span class="th">กฎกระทรวงให้ใช้บังคับผังเมืองรวมกรุงเทพมหานคร พ.ศ. ๒๕๕๖</span> and its land-use
+      summary table; MR 33 (high-rise and very large buildings); MR 55 (§33, §41, §44, §50).</p>
+    <p><strong>Not legal advice.</strong> The zone is an input, not a lookup: confirm it against the BMA
+      zoning map. Road right-of-way is assumed from the OSM road class unless you set it. Plots are
+      assumed to abut the public road, which reads §44 conservatively.</p>
+    <p class="credit">Basemap and buildings © OpenFreeMap, data © OpenStreetMap contributors.</p>
+  </footer>
+</aside>
+
+<div id="toast" class="toast" hidden></div>
+<pre id="errs" hidden></pre>
+
+<script src="vendor/maplibre-gl.js"></script>
+<script type="module" src="src/app.js"></script>
+</body>
+</html>
